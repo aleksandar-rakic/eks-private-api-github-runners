@@ -8,7 +8,7 @@ How to take an EKS cluster's Kubernetes API off the internet without breaking CI
 
 Making the API endpoint private is one setting. The trouble is everything that quietly depended on the public endpoint. CI is the usual one: GitHub-hosted runners live on the internet, so once the endpoint goes private, every job that runs `kubectl` or `helm` can no longer reach the cluster. The jobs do not fail. They hang until they time out.
 
-I ran into exactly that on a production platform: the endpoint went private before the in-cluster runners existed, and the change had to be reverted until the pieces below were in place. This repository is the order of operations I would use from the start.
+The order matters: the in-cluster runners have to work before the endpoint goes private. This repository follows that order.
 
 ## Design
 
